@@ -1,0 +1,19 @@
+{
+  "name": "3d-product-configurator",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm run start:dev -w api\" \"npm run dev -w web\"",
+    "build": "npm run build -w api && npm run build -w web",
+    "start:api": "npm run start:dev -w api",
+    "start:web": "npm run dev -w web"
+  },
+  "dependencies": {
+    "@nestjs/platform-express": "^11.0.1"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
